@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>Product | GadgetGrid</title>
+<style>
+:root{--bg:#080d18;--panel:#101827;--line:#263349;--text:#f5f7fb;--muted:#a4afc1;--blue:#4d8dff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.header{border-bottom:1px solid #ffffff18;background:#080d18}.nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:900;letter-spacing:-1px;color:white;text-decoration:none}.brand span{color:var(--blue)}a{color:#8eb7ff}.back{display:inline-block;margin:28px 0;color:#b8c9e2;text-decoration:none}.back:hover{color:white}.product{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:12px 0 70px}.visual{min-height:430px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 50% 35%,#29466f,#17253a 55%,#101827);display:grid;place-items:center;overflow:hidden}.visual img{width:100%;height:100%;max-height:520px;object-fit:contain;padding:28px}.placeholder{font-size:130px}.eyebrow{color:#8eb7ff;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.details h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}.price{font-size:30px;font-weight:850;margin:18px 0}.description{color:#b3bfd0;font-size:16px;white-space:pre-line}.meta{border-top:1px solid var(--line);margin-top:26px;padding-top:18px;color:var(--muted);font-size:13px}.shop{display:inline-flex;margin-top:26px;padding:12px 18px;border-radius:11px;background:linear-gradient(135deg,#4c8cff,#3567dc);color:#fff;text-decoration:none;font-weight:800}.status{color:var(--muted);padding:60px 0}.footer{border-top:1px solid #ffffff16;padding:26px 0;color:#8997aa;font-size:12px}@media(max-width:760px){.product{grid-template-columns:1fr;gap:25px;padding-bottom:45px}.visual{min-height:300px}.placeholder{font-size:100px}.nav{height:66px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap nav"><a class="brand" href="./index.html">GADGET<span>GRID</span></a><a href="./index.html#shop">Shop all gadgets ↗</a></div></header>
+<main class="wrap"><a class="back" href="./index.html#shop">← Back to shop</a><div id="content" class="status">Loading product…</div></main>
+<footer class="footer"><div class="wrap">© <span id="year"></span> GadgetGrid</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://acyjdlrsvtgqqazzxzys.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_RtCgif0EJYw_LgjgLSEPzQ_xasQeIf4";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("year").textContent=new Date().getFullYear();
+async function loadProduct(){const id=new URLSearchParams(location.search).get("id");const target=document.getElementById("content");if(!id){target.textContent="Product not found. Please return to the shop.";return;}const {data,error}=await db.from("gadget_grid_products").select("id,name,description,price,sku,product_code,category,image_url,published").eq("id",id).eq("published",true).maybeSingle();if(error||!data){target.textContent="Sorry, this product could not be found or is no longer available.";return;}document.title=data.name+" | GadgetGrid";target.className="product";target.innerHTML='<div class="visual">'+(data.image_url?'<img src="'+esc(data.image_url)+'" alt="'+esc(data.name)+'">':'<div class="placeholder">'+(data.sku==="GG-PB-001"?"🔋":"✦")+'</div>')+'</div><section class="details"><div class="eyebrow">'+esc(data.category||"Gadget")+'</div><h1>'+esc(data.name)+'</h1><div class="price">£'+Number(data.price).toFixed(2)+'</div><p class="description">'+esc(data.description||"More product information coming soon.")+'</p><div class="meta">Product code: '+esc(data.product_code||"—")+'<br>SKU: '+esc(data.sku||"—")+'<br>Maximum 10 units per customer.</div><a class="shop" href="./index.html#shop">Continue shopping</a></section>';}
+loadProduct();
+</script>
+</body>
+</html>
