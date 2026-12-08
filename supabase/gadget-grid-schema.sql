@@ -1,11 +1,13 @@
 -- Gadget Grid schema. Run this in Supabase SQL Editor after confirming the project is the intended one.
 -- This adds Gadget Grid tables only; it does not delete Church Debt Account data.
+-- For an existing Gadget Grid table, the ALTER below adds the new product ID field safely.
 create table if not exists public.gadget_grid_products (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   description text not null default '',
   price numeric(10,2) not null check (price >= 0),
   sku text,
+  product_code text unique,
   category text not null default 'Other',
   image_url text,
   published boolean not null default false,
@@ -44,3 +46,6 @@ create policy "Admin manage private supplier data" on public.gadget_grid_supplie
 for all to authenticated
 using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
 with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+alter table public.gadget_grid_products add column if not exists product_code text;
+create unique index if not exists gadget_grid_products_product_code_key on public.gadget_grid_products(product_code) where product_code is not null;
