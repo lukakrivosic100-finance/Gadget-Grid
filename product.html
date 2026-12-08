@@ -6,7 +6,9 @@
 <title>Product | GadgetGrid</title>
 <style>
 :root{--bg:#080d18;--panel:#101827;--line:#263349;--text:#f5f7fb;--muted:#a4afc1;--blue:#4d8dff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.header{border-bottom:1px solid #ffffff18;background:#080d18}.nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:900;letter-spacing:-1px;color:white;text-decoration:none}.brand span{color:var(--blue)}a{color:#8eb7ff}.back{display:inline-block;margin:28px 0;color:#b8c9e2;text-decoration:none}.back:hover{color:white}.product{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:12px 0 70px}.visual{min-height:430px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 50% 35%,#29466f,#17253a 55%,#101827);display:grid;place-items:center;overflow:hidden}.visual img{width:100%;height:100%;max-height:520px;object-fit:contain;padding:28px}.placeholder{font-size:130px}.eyebrow{color:#8eb7ff;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.details h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}.price{font-size:30px;font-weight:850;margin:18px 0}.description{color:#b3bfd0;font-size:16px;white-space:pre-line}.meta{border-top:1px solid var(--line);margin-top:26px;padding-top:18px;color:var(--muted);font-size:13px}.shop{display:inline-flex;margin-top:26px;padding:12px 18px;border-radius:11px;background:linear-gradient(135deg,#4c8cff,#3567dc);color:#fff;text-decoration:none;font-weight:800}.status{color:var(--muted);padding:60px 0}.footer{border-top:1px solid #ffffff16;padding:26px 0;color:#8997aa;font-size:12px}@media(max-width:760px){.product{grid-template-columns:1fr;gap:25px;padding-bottom:45px}.visual{min-height:300px}.placeholder{font-size:100px}.nav{height:66px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.header{border-bottom:1px solid #ffffff18;background:#080d18}.nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:900;letter-spacing:-1px;color:white;text-decoration:none}.brand span{color:var(--blue)}a{color:#8eb7ff}.back{display:inline-block;margin:28px 0;color:#b8c9e2;text-decoration:none}.back:hover{color:white}.product{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start;padding:12px 0 70px}.visual{height:480px;max-height:65vh;min-height:320px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 50% 35%,#29466f,#17253a 55%,#101827);display:grid;place-items:center;overflow:hidden}.visual img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;padding:18px}.placeholder{font-size:130px}.details{min-width:0;padding:8px 0}.eyebrow{color:#8eb7ff;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.details h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}.price{display:block;clear:both;font-size:34px;font-weight:900;line-height:1.2;margin:18px 0 22px;color:#fff}.description{color:#b3bfd0;font-size:16px;white-space:pre-line}.meta{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;color:var(--muted);font-size:13px}.buy-panel{margin-top:24px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:17px}.field{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 16px;color:#cbd5e4}.field select,.field input{background:#0b1422;color:white;border:1px solid #34445e;border-radius:9px;padding:10px 12px;min-width:112px}.buy-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.buy-btn{border:0;border-radius:11px;padding:14px 12px;font-weight:850;font-size:15px;cursor:pointer}.add-btn{background:#243b5d;color:#fff}.now-btn{background:linear-gradient(135deg,#4c8cff,#3567dc);color:#fff}.buy-btn:hover{filter:brightness(1.12)}.buy-note{color:#8998ad;font-size:11px;margin:13px 0 0}.notice{display:none;margin-top:14px;padding:11px 13px;border:1px solid #315b8e;background:#142844;border-radius:10px;color:#d8e8ff;font-size:13px}.shop{display:inline-flex;margin-top:22px;color:#b8c9e2;text-decoration:none}.status{color:var(--muted);padding:60px 0}.footer{border-top:1px solid #ffffff16;padding:26px 0;color:#8997aa;font-size:12px}
+@media(max-width:760px){.product{grid-template-columns:1fr;gap:22px;padding-bottom:42px}.visual{height:360px;max-height:none;min-height:280px}.placeholder{font-size:100px}.nav{height:66px}.details{padding:0 2px}.details h1{font-size:34px}.price{font-size:32px;margin:14px 0 18px}}
+@media(max-width:390px){.buy-actions{grid-template-columns:1fr}.visual{height:320px}}
 </style>
 </head>
 <body>
@@ -19,8 +21,38 @@ const SUPABASE_URL="https://acyjdlrsvtgqqazzxzys.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_RtCgif0EJYw_LgjgLSEPzQ_xasQeIf4";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isPowerBank=p=>p.sku==="GG-PB-001";
 document.getElementById("year").textContent=new Date().getFullYear();
-async function loadProduct(){const id=new URLSearchParams(location.search).get("id");const target=document.getElementById("content");if(!id){target.textContent="Product not found. Please return to the shop.";return;}const {data,error}=await db.from("gadget_grid_products").select("id,name,description,price,sku,product_code,category,image_url,published").eq("id",id).eq("published",true).maybeSingle();if(error||!data){target.textContent="Sorry, this product could not be found or is no longer available.";return;}document.title=data.name+" | GadgetGrid";target.className="product";target.innerHTML='<div class="visual">'+(data.image_url?'<img src="'+esc(data.image_url)+'" alt="'+esc(data.name)+'">':'<div class="placeholder">'+(data.sku==="GG-PB-001"?"🔋":"✦")+'</div>')+'</div><section class="details"><div class="eyebrow">'+esc(data.category||"Gadget")+'</div><h1>'+esc(data.name)+'</h1><div class="price">£'+Number(data.price).toFixed(2)+'</div><p class="description">'+esc(data.description||"More product information coming soon.")+'</p><div class="meta">Product code: '+esc(data.product_code||"—")+'<br>SKU: '+esc(data.sku||"—")+'<br>Maximum 10 units per customer.</div><a class="shop" href="./index.html#shop">Continue shopping</a></section>';}
+let currentProduct=null;
+function addToBasket(goToBasket=false){
+ if(!currentProduct)return;
+ const cart=JSON.parse(localStorage.getItem("gadgetGridCart")||"{}");
+ const colours=JSON.parse(localStorage.getItem("gadgetGridCartColours")||"{}");
+ const quantity=Math.max(1,Math.min(10,Number(document.getElementById("quantity").value)||1));
+ const existing=Number(cart[currentProduct.id]||0);
+ if(existing+quantity>10){showNotice("Maximum 10 units per customer. You already have "+existing+" in your basket.");return;}
+ cart[currentProduct.id]=existing+quantity;
+ if(isPowerBank(currentProduct))colours[currentProduct.id]=document.getElementById("colour").value;
+ localStorage.setItem("gadgetGridCart",JSON.stringify(cart));
+ localStorage.setItem("gadgetGridCartColours",JSON.stringify(colours));
+ if(goToBasket){location.href="./index.html?openBasket=1";return;}
+ showNotice("Added to your basket. You can continue shopping or view your basket.");
+}
+function showNotice(message){const n=document.getElementById("notice");n.textContent=message;n.style.display="block";}
+async function loadProduct(){
+ const id=new URLSearchParams(location.search).get("id");
+ const target=document.getElementById("content");
+ if(!id){target.textContent="Product not found. Please return to the shop.";return;}
+ const {data,error}=await db.from("gadget_grid_products").select("id,name,description,price,sku,product_code,category,image_url,published").eq("id",id).eq("published",true).maybeSingle();
+ if(error||!data){target.textContent="Sorry, this product could not be found or is no longer available.";return;}
+ currentProduct=data;
+ document.title=data.name+" | GadgetGrid";
+ const colourOptions=["Black","Red","Purple","Blue","White","Beige"];
+ target.className="product";
+ target.innerHTML='<div class="visual">'+(data.image_url?'<img src="'+esc(data.image_url)+'" alt="'+esc(data.name)+'">':'<div class="placeholder">'+(isPowerBank(data)?"🔋":"✦")+'</div>')+'</div><section class="details"><div class="eyebrow">'+esc(data.category||"Gadget")+'</div><h1>'+esc(data.name)+'</h1><div class="price">£'+Number(data.price).toFixed(2)+'</div><p class="description">'+esc(data.description||"More product information coming soon.")+'</p><div class="meta">Product code: '+esc(data.product_code||"—")+'<br>SKU: '+esc(data.sku||"—")+'</div><div class="buy-panel">'+(isPowerBank(data)?'<label class="field" for="colour"><span>Colour</span><select id="colour">'+colourOptions.map(c=>'<option>'+c+'</option>').join("")+'</select></label>':'')+'<label class="field" for="quantity"><span>Quantity</span><input id="quantity" type="number" min="1" max="10" value="1"></label><div class="buy-actions"><button class="buy-btn add-btn" id="addBasket">Add to basket</button><button class="buy-btn now-btn" id="buyNow">Buy Now</button></div><p class="buy-note">Maximum 10 units per customer. Checkout is not live yet, so no payment will be taken.</p><div class="notice" id="notice" role="status"></div></div><a class="shop" href="./index.html#shop">← Continue shopping</a></section>';
+ document.getElementById("addBasket").addEventListener("click",()=>addToBasket(false));
+ document.getElementById("buyNow").addEventListener("click",()=>addToBasket(true));
+}
 loadProduct();
 </script>
 </body>
