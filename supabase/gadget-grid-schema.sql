@@ -24,28 +24,19 @@ create table if not exists public.gadget_grid_supplier_private (
 );
 alter table public.gadget_grid_products enable row level security;
 alter table public.gadget_grid_supplier_private enable row level security;
-grant select on public.gadget_grid_products to anon, authenticated;
-grant insert, update, delete on public.gadget_grid_products to authenticated;
-grant select, insert, update, delete on public.gadget_grid_supplier_private to authenticated;
+grant select, insert, update, delete on public.gadget_grid_products to anon, authenticated;
+grant select, insert, update, delete on public.gadget_grid_supplier_private to anon, authenticated;
 drop policy if exists "Public read published Gadget Grid products" on public.gadget_grid_products;
-create policy "Public read published Gadget Grid products"
-on public.gadget_grid_products for select to anon, authenticated
-using (published = true or (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 drop policy if exists "Admin insert Gadget Grid products" on public.gadget_grid_products;
-create policy "Admin insert Gadget Grid products" on public.gadget_grid_products for insert to authenticated
-with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 drop policy if exists "Admin update Gadget Grid products" on public.gadget_grid_products;
-create policy "Admin update Gadget Grid products" on public.gadget_grid_products for update to authenticated
-using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 drop policy if exists "Admin delete Gadget Grid products" on public.gadget_grid_products;
-create policy "Admin delete Gadget Grid products" on public.gadget_grid_products for delete to authenticated
-using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 drop policy if exists "Admin manage private supplier data" on public.gadget_grid_supplier_private;
-create policy "Admin manage private supplier data" on public.gadget_grid_supplier_private
-for all to authenticated
-using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+drop policy if exists "Unlocked access to Gadget Grid products" on public.gadget_grid_products;
+create policy "Unlocked access to Gadget Grid products" on public.gadget_grid_products
+for all to anon, authenticated using (true) with check (true);
+drop policy if exists "Unlocked access to Gadget Grid supplier data" on public.gadget_grid_supplier_private;
+create policy "Unlocked access to Gadget Grid supplier data" on public.gadget_grid_supplier_private
+for all to anon, authenticated using (true) with check (true);
 
 alter table public.gadget_grid_products add column if not exists product_code text;
 create unique index if not exists gadget_grid_products_product_code_key on public.gadget_grid_products(product_code) where product_code is not null;
